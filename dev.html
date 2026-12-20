@@ -1263,7 +1263,7 @@ PEA: gezielt nach reversiblen Ursachen suchen (Sonographie).</div>
   <label class="opt" onclick="CNUT()"><input type="radio" name="nut-prod" value="1.5e"><span class="ind"></span><span class="t">Energy Multi Fiber® <span style="color:var(--mut)">(1,5 kcal/ml · &gt; 80 kg)</span></span></label>
   <label class="opt" onclick="CNUT()"><input type="radio" name="nut-prod" value="1.5d"><span class="ind"></span><span class="t">DiBen® <span style="color:var(--mut)">(1,5 kcal/ml · Diabetiker)</span></span></label>
   <label class="opt" onclick="CNUT()"><input type="radio" name="nut-prod" value="1.3s"><span class="ind"></span><span class="t">Suvimed renal® <span style="color:var(--mut)">(1,3 kcal/ml · Niereninsuff.)</span></span></label>
-  <label class="opt" onclick="CNUT()"><input type="radio" name="nut-prod" value="survimed"><span class="ind"></span><span class="t">Survimed® OPD <span style="color:var(--mut)">(1,0 kcal/ml · Malassimilation)</span></span></label>
+  <label class="opt" onclick="CNUT()"><input type="radio" name="nut-prod" value="survimed"><span class="ind"></span><span class="t">Survimed® OPD HN <span style="color:var(--mut)">(1,33 kcal/ml · Malassimilation)</span></span></label>
   <label class="opt" onclick="CNUT()"><input type="radio" name="nut-prod" value="2.0"><span class="ind"></span><span class="t">Restoric nephro intensiv® <span style="color:var(--mut)">(2,0 kcal/ml · Dialyse)</span></span></label>
   <label class="opt" onclick="CNUT()"><input type="radio" name="nut-prod" value="1.3h"><span class="ind"></span><span class="t">Fresubin hepa® <span style="color:var(--mut)">(1,3 kcal/ml · Leberinsuff.)</span></span></label>
 </div>
@@ -1277,12 +1277,12 @@ PEA: gezielt nach reversiblen Ursachen suchen (Sonographie).</div>
 <tr><td>Energy Multi Fiber®</td><td class="sv">1,5</td><td>Standard bei Gewicht &gt; 80 kg</td></tr>
 <tr><td>DiBen®</td><td class="sv">1,5</td><td>Diabetiker</td></tr>
 <tr><td>Suvimed renal®</td><td class="sv">1,3</td><td>Niereninsuffizienz</td></tr>
-<tr><td>Survimed® OPD</td><td class="sv">1,0</td><td>Malassimilation/Malabsorption (Peptiddiät, MCT-reich)</td></tr>
+<tr><td>Survimed® OPD HN</td><td class="sv">1,33</td><td>Malassimilation/Malabsorption (Peptiddiät, MCT-reich)</td></tr>
 <tr><td>Restoric nephro intensiv®</td><td class="sv">2,0</td><td>Dialyse / schwere NI</td></tr>
 <tr><td>Fresubin hepa®</td><td class="sv">1,3</td><td>Leberinsuffizienz</td></tr>
 </tbody></table>
 <div class="sop-note" style="margin-top:8px">Adipositas (BMI ≥ 30): Berechnungsgewicht = IBW + 0,4 × (AKG – IBW). Laufzeit: 18 h (05:00–23:00), 6 h Pause. Start 50 ml/h, Steigerung alle 2 h um 20 ml/h bis Ziellaufrate.</div>
-<div class="sop-note" style="margin-top:6px">Jejunale Sonde (PEJ): niedermolekulare Kost (Survimed® OPD) ist nicht per se obligat, sondern indiziert bei zusätzlicher Malassimilation (z. B. Pankreasinsuffizienz, Kurzdarm) – bei intakter Verdauung ist auch hochmolekulare Standardkost möglich. Immer nur kontinuierlich/pumpengesteuert applizieren, kein Bolus.</div>
+<div class="sop-note" style="margin-top:6px">Jejunale Sonde (PEJ): niedermolekulare Kost (Survimed® OPD HN) ist nicht per se obligat, sondern indiziert bei zusätzlicher Malassimilation (z. B. Pankreasinsuffizienz, Kurzdarm) – bei intakter Verdauung ist auch hochmolekulare Standardkost möglich. Immer nur kontinuierlich/pumpengesteuert applizieren, kein Bolus.</div>
 <p class="disc">Kurzreferenz – keine Therapieempfehlung.<span class="abk"><b>Abkürzungen:</b> AKG = aktuelles Körpergewicht · BMI = Body-Mass-Index · ESPEN = European Society for Clinical Nutrition and Metabolism · IBW = ideales Körpergewicht (Ideal Body Weight) · ICU = Intensivstation (Intensive Care Unit) · MCT = mittelkettige Triglyzeride · NI = Niereninsuffizienz · UKH = Universitätsklinikum Halle</span></p>
 </div>
 
@@ -8105,7 +8105,7 @@ function CNUT(){
   var PROD={'1.0':{k:1.0,n:'Multi Fiber®'},'1.5e':{k:1.5,n:'Energy Multi Fiber®'},
     '1.5d':{k:1.5,n:'DiBen®'},'1.3s':{k:1.3,n:'Suvimed renal®'},
     '2.0':{k:2.0,n:'Restoric nephro intensiv®'},'1.3h':{k:1.3,n:'Fresubin hepa®'},
-    'survimed':{k:1.0,n:'Survimed® OPD'}};
+    'survimed':{k:1.33,n:'Survimed® OPD HN'}};
   if(prodVal!=='0'&&PROD[prodVal]){
     var kcalml=PROD[prodVal].k;
     var mlDay=kcal/kcalml;           // Gesamtvolumen Sondenkost pro Tag
@@ -8114,7 +8114,7 @@ function CNUT(){
     document.getElementById('nut-rate-lbl').textContent='Ziellaufrate · '+PROD[prodVal].n;
     if(rateRow) rateRow.style.display='flex';
     if(formulaEl){
-      var kcalmlStr=kcalml.toLocaleString('de-DE',{minimumFractionDigits:1,maximumFractionDigits:1});
+      var kcalmlStr=kcalml.toLocaleString('de-DE',{minimumFractionDigits:1,maximumFractionDigits:2});
       var kcalKgStr=kcalKg.toLocaleString('de-DE',{maximumFractionDigits:1});
       formulaEl.innerHTML='Formel: '+kcal+' kcal/Tag ÷ '+kcalmlStr+' kcal/ml ÷ 18 h = <b style="color:var(--sub)">'+rate+' ml/h</b><br>'
         +'Kalorienziel: '+calcW+' kg × '+kcalKgStr+' kcal/kg'
